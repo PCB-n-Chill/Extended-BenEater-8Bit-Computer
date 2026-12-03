@@ -3,9 +3,15 @@
 **Extended** because this project takes Ben Eater's classic
 [8-bit breadboard computer](https://eater.net/8bit) and extends it beyond the original design —
 adding a **Sign** and **Overflow** flag, two new conditional-jump instructions (**JS** / **JO**),
-a larger **AT28C256** EEPROM, and (coming soon) custom **KiCad** hardware. This repository currently
-holds the **microcode programmer** — the Arduino sketch that burns the CPU's control logic into the
-EEPROMs — with the rest of the extended design to follow.
+a larger **AT28C256** EEPROM, and custom **KiCad** hardware.
+
+## What's in this repository
+
+| Path | What it is |
+|---|---|
+| [`microcode-eeprom-with-flags.ino`](microcode-eeprom-with-flags.ino) | The **microcode programmer**: the Arduino Mega sketch that burns the CPU's control logic into the EEPROMs |
+| [`eeprom-image/AT28C256.BIN`](eeprom-image/AT28C256.BIN), [`.HEX`](eeprom-image/AT28C256.HEX) | The same microcode as a ready-made 32 KB AT28C256 image, for a standalone programmer (e.g. TL866 / T48) instead of the Arduino. The first 4096 bytes are exactly what the sketch writes; the rest is `FF`. Both control EEPROMs get the same image (A7 picks the high or low byte) |
+| [`schematic/The8BitComp.pdf`](schematic/The8BitComp.pdf) | The full **KiCad schematic** (15 sheets): overview, control unit, MAR, RAM, instruction register, clock, program counter, A and B registers, output unit, ALU, binary keyboard and instruction keypad |
 
 An Arduino sketch that burns the **microcode** for an 8-bit breadboard computer (the
 [Ben Eater](https://eater.net/8bit) design) into a pair of parallel EEPROMs.
